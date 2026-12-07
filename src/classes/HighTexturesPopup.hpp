@@ -15,7 +15,9 @@ public:
         // changed catbox link!! (removed geode textures lol)
         {"2.2074", {"https://github.com/Weebifying/gd-textures/releases/download/2.2074/2.2074.zip", "https://files.catbox.moe/buykym.zip", "https://archive.org/download/2.2074/2.2074.zip"}},
         {"2.208", {"https://github.com/Weebifying/gd-textures/releases/download/2.208/2.208.zip", "https://files.catbox.moe/jndvgj.zip", "https://archive.org/download/2.208/2.208.zip"}},
-        {"2.2081", {"https://github.com/Weebifying/gd-textures/releases/download/2.2081/2.2081.zip", "https://files.catbox.moe/dn3ce1.zip", "https://archive.org/download/2.2081/2.2081.zip"}}
+        {"2.2081", {"https://github.com/Weebifying/gd-textures/releases/download/2.2081/2.2081.zip", "https://files.catbox.moe/dn3ce1.zip", "https://archive.org/download/2.2081/2.2081.zip"}},
+        {"2.209", {"https://github.com/Weebifying/gd-textures/releases/download/2.209/2.209.zip", "https://files.catbox.moe/l52j5o.zip", "https://archive.org/download/2.209/2.209.zip"}},
+        {"2.2091", {"https://github.com/Weebifying/gd-textures/releases/download/2.2091/2.2091.zip", "https://files.catbox.moe/kgua21.zip", "https://archive.org/download/2.2091/2.2091.zip"}}
     };
 
     float m_downloadPercentage = 0.f;

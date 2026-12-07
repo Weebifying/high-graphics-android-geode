@@ -103,7 +103,8 @@ $on_mod(Loaded) {
 
     HighGraphics* manager = HighGraphics::get();
     manager->m_numFiles = manager->getNumFiles(path / version);
-    // manager->m_checksum = manager->getChecksum(path / version);
+    // manager->m_checksum = manager->getChecksum([] (auto num, auto total, auto isCheck) {;}, path / version);
+    // log::error("m_checksum: {}", manager->m_checksum);
 
     if ((path / version).exists()) {
         log::debug("Loading high graphics textures");

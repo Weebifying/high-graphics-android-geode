@@ -1,4 +1,7 @@
 # High Graphics on Mobile Changelog
+## 1.2.1
+- Updated for GD 2.2091
+- Fixed the white lines bleeding on high graphics, thanks Prevter! :D
 ## 1.2.0
 - Updated for GD 2.2081/Geode 5.0.0
 - Hopefully fixed some issues on iOS

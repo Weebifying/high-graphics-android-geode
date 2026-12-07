@@ -1,10 +1,10 @@
 {
-	"geode": "6.0.0",
+	"geode": "6.1.0",
 	"gd": {
 		"android": "2.2091",
 		"ios": "2.2091"
 	},
-	"version": "v1.2.0",
+	"version": "v1.2.1",
 	"id": "weebify.high-graphics-android",
 	"name": "High Graphics on Mobile",
 	"developer": "Weebify",
@@ -13,7 +13,7 @@
 		"source": "https://github.com/Weebifying/high-graphics-android-geode"
 	},
 	"dependencies": {
-		"geode.node-ids": ">=v1.22.0"
+		"geode.node-ids": ">=v1.24.0"
 	},
 	"tags": [
 		"universal",
