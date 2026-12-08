@@ -39,11 +39,12 @@ bool HighTexturesPopup::init(bool zipExists) {
     CCSize size = m_mainLayer->getContentSize();
     m_gameVersion = Loader::get()->getGameVersion();
 
-    auto chatLabel = CCLabelBMFont::create("Looks like you have yet to download the high graphics textures necessary for this mod. Please download it now for the best experience. (File size: 107MB)", "chatFont.fnt");
+    auto chatLabel = geode::Label::create("Looks like you have yet to download the high graphics textures necessary for this mod. Please download it now for the best experience. (File size: 107MB)", "chatFont.fnt");
     chatLabel->setPosition({ size.width/2, size.height - 70 });
     chatLabel->setScale(0.9f);
-    chatLabel->setAlignment(CCTextAlignment::kCCTextAlignmentCenter);
-    chatLabel->setWidth(size.width - 10.f);
+    chatLabel->setAlignment(Label::Alignment::Center);
+    chatLabel->setMaxWidth(size.width - 10.f);
+    chatLabel->setBreakWords(true);
     chatLabel->setID("chat-label");
     m_mainLayer->addChild(chatLabel);
     m_chatLabel = chatLabel;
@@ -144,7 +145,7 @@ bool HighTexturesPopup::init(bool zipExists) {
     progressBG->addChild(checksumClipNode, 3);
 
 
-    auto downloadLabel = CCLabelBMFont::create(fmt::format("{:.2f}%", m_downloadPercentage).c_str(), "bigFont.fnt");
+    auto downloadLabel = geode::Label::create(fmt::format("{:.2f}%", m_downloadPercentage), "bigFont.fnt");
     downloadLabel->setVisible(false);
     downloadLabel->setPosition({ 180, progressBG->getPositionY() + 20});
     downloadLabel->setScale(0.5f);
@@ -152,7 +153,7 @@ bool HighTexturesPopup::init(bool zipExists) {
     m_mainLayer->addChild(downloadLabel);
     m_downloadLabel = downloadLabel;
 
-    auto extractLabel = CCLabelBMFont::create(fmt::format("{:.2f}%", m_extractPercentage).c_str(), "bigFont.fnt");
+    auto extractLabel = geode::Label::create(fmt::format("{:.2f}%", m_extractPercentage), "bigFont.fnt");
     extractLabel->setVisible(false);
     extractLabel->setPosition({ 230, progressBG->getPositionY() + 20});
     extractLabel->setScale(0.5f);
@@ -160,7 +161,7 @@ bool HighTexturesPopup::init(bool zipExists) {
     m_mainLayer->addChild(extractLabel);
     m_extractLabel = extractLabel;
 
-    auto checksumLabel = CCLabelBMFont::create(fmt::format("{:.2f}%", m_checksumPercentage).c_str(), "bigFont.fnt");
+    auto checksumLabel = geode::Label::create(fmt::format("{:.2f}%", m_checksumPercentage), "bigFont.fnt");
     checksumLabel->setVisible(false);
     checksumLabel->setPosition({ 270, progressBG->getPositionY() + 20});
     checksumLabel->setScale(0.5f);
@@ -170,7 +171,7 @@ bool HighTexturesPopup::init(bool zipExists) {
 
     if (zipExists) {
         m_extractBtn->setVisible(true);
-        chatLabel->setString("Looks like you have downloaded the high textures zip file, but yet to extract it. Please extract it now for the best experience.");
+        chatLabel->setText("Looks like you have downloaded the high textures zip file, but yet to extract it. Please extract it now for the best experience.");
         setDownloadPercentage(100.f, { 0, 255, 0 });
         extractLabel->setPositionX(180);
     } else {
@@ -225,21 +226,21 @@ void HighTexturesPopup::onHide(CCObject* sender) {
 void HighTexturesPopup::setDownloadPercentage(float percentage, ccColor3B color) {
     m_downloadPercentage = percentage;
     m_downloadStencil->setScaleX(m_downloadPercentage / 100);
-    m_downloadLabel->setString(fmt::format("{:.2f}%", m_downloadPercentage).c_str());
+    m_downloadLabel->setText(fmt::format("{:.2f}%", m_downloadPercentage));
     m_downloadLabel->setColor(color);
 }
 
 void HighTexturesPopup::setExtractPercentage(float percentage, ccColor3B color) {
     m_extractPercentage = percentage;
     m_extractStencil->setScaleX(m_extractPercentage / 100);
-    m_extractLabel->setString(fmt::format("{:.2f}%", m_extractPercentage).c_str());
+    m_extractLabel->setText(fmt::format("{:.2f}%", m_extractPercentage));
     m_extractLabel->setColor(color);
 }
 
 void HighTexturesPopup::setChecksumPercentage(float percentage, ccColor3B color) {
     m_checksumPercentage = percentage;
     m_checksumStencil->setScaleX(m_checksumPercentage / 100);
-    m_checksumLabel->setString(fmt::format("{:.2f}%", m_checksumPercentage).c_str());
+    m_checksumLabel->setText(fmt::format("{:.2f}%", m_checksumPercentage));
     m_checksumLabel->setColor(color);
 }
 
@@ -259,7 +260,7 @@ void HighTexturesPopup::handleDownloadFinish(web::WebResponse res, std::shared_p
         auto n = 1;
         if ((*num) < m_links[m_gameVersion].size()) {
             log::debug("Failed to download from primary link: {}. Trying backup link: {}", m_links[m_gameVersion][n - 1], m_links[m_gameVersion][n]);
-            m_chatLabel->setString(fmt::format("Failed to download from primary link. Trying backup link {}...\n({}) ", n, m_links[m_gameVersion][n]).c_str());
+            m_chatLabel->setText(fmt::format("Failed to download from primary link. Trying backup link {}...\n({}) ", n, m_links[m_gameVersion][n]));
             setDownloadPercentage(0.f, { 255, 255, 255 });
 
             web::WebRequest backupReq = web::WebRequest();
@@ -288,7 +289,7 @@ void HighTexturesPopup::startDownload() {
     m_downloadLabel->setVisible(true);
     m_downloadLabel->runAction(CCFadeIn::create(0.5f));
 
-    m_chatLabel->setString(fmt::format("Downloading high graphics textures...\n({}) ", m_links[m_gameVersion][0]).c_str());
+    m_chatLabel->setText(fmt::format("Downloading high graphics textures...\n({}) ", m_links[m_gameVersion][0]));
 
     m_downloadBtn->setVisible(false);
     m_extractBtn->setVisible(false);
@@ -337,7 +338,7 @@ void HighTexturesPopup::startExtract(fs::Path file, fs::Path path) {
     m_extractLabel->setVisible(true);
     m_extractLabel->runAction(CCFadeIn::create(0.5f));
 
-    m_chatLabel->setString("Extracting high graphics textures. This might take a while...");
+    m_chatLabel->setText("Extracting high graphics textures. This might take a while...");
 
     m_downloadBtn->setVisible(false);
     m_extractBtn->setVisible(false);
@@ -383,7 +384,7 @@ void HighTexturesPopup::startChecksum(fs::Path path) {
     m_checksumLabel->setVisible(true);
     m_checksumLabel->runAction(CCFadeIn::create(0.5f));
 
-    m_chatLabel->setString("Verifying extracted files' integrity...");
+    m_chatLabel->setText("Verifying extracted files' integrity...");
 
     m_downloadBtn->setVisible(false);
     m_extractBtn->setVisible(false);
@@ -419,7 +420,7 @@ void HighTexturesPopup::downloadFailed(std::string reason) {
     notifyFailure("Download", reason);
 
     m_closeBtn->setVisible(true);
-    m_chatLabel->setString(fmt::format("Error downloading: {}", reason).c_str());
+    m_chatLabel->setText(fmt::format("Error downloading: {}", reason));
 
     m_downloadBtn->setVisible(false);
     m_extractBtn->setVisible(false);
@@ -441,7 +442,7 @@ void HighTexturesPopup::extractSucceeded(fs::Path path) {
     // m_finished = true;
     // HighGraphics::get()->m_success = true;
     //
-    // m_chatLabel->setString("High graphics textures have been installed successfully! Please restart the game to finish this process.");
+    // m_chatLabel->setText("High graphics textures have been installed successfully! Please restart the game to finish this process.");
     //
     // m_downloadBtn->setVisible(false);
     // m_extractBtn->setVisible(false);
@@ -457,7 +458,7 @@ void HighTexturesPopup::extractFailed(std::string reason) {
     notifyFailure("Extraction", reason);
 
     m_closeBtn->setVisible(true);
-    m_chatLabel->setString(fmt::format("Error extracting: {}", reason).c_str());
+    m_chatLabel->setText(fmt::format("Error extracting: {}", reason));
 
     m_downloadBtn->setVisible(false);
     m_extractBtn->setVisible(false);
@@ -475,7 +476,7 @@ void HighTexturesPopup::checksumSucceeded() {
     m_finished = true;
     HighGraphics::get()->m_success = true;
 
-    m_chatLabel->setString("High graphics textures have been installed successfully! Please restart the game to finish this process.");
+    m_chatLabel->setText("High graphics textures have been installed successfully! Please restart the game to finish this process.");
 
     m_downloadBtn->setVisible(false);
     m_extractBtn->setVisible(false);
@@ -492,7 +493,7 @@ void HighTexturesPopup::checksumFailed(std::string reason) {
     notifyFailure("Checksum", reason);
 
     m_closeBtn->setVisible(true);
-    m_chatLabel->setString(fmt::format("Error verifying files: {}", reason).c_str());
+    m_chatLabel->setText(fmt::format("Error verifying files: {}", reason));
 
     m_downloadBtn->setVisible(false);
     m_extractBtn->setVisible(false);
@@ -510,6 +511,6 @@ void HighTexturesPopup::notifySuccess() {
 }
 
 void HighTexturesPopup::notifyFailure(std::string which, std::string reason) {
-    auto notif = Notification::create(fmt::format("{} error: {}", which, reason).c_str(), NotificationIcon::Error, 5.f);
+    auto notif = Notification::create(fmt::format("{} error: {}", which, reason), NotificationIcon::Error, 5.f);
     notif->show();
 }

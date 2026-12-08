@@ -8,5 +8,5 @@ Also adds the graphics button in the options layer so you can show your FPS in t
 
 ## Special thanks to:
 - NourTheKing, for finding a single obscure bug that i'm not gonna fix but still wants to be in the credits.
-- hiimjasmine and `anh`, for testing the current version on iOS.
+- TheSillyDoggo, for testing the current version on iOS.
 - Prevter, for fixing the longstanding white bleeding lines visual bug found on certain devices.

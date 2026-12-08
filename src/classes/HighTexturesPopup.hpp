@@ -30,7 +30,7 @@ public:
 
     CCMenu* m_menu;
     CCSprite* m_progressBG;
-    CCLabelBMFont* m_chatLabel;
+    geode::Label* m_chatLabel;
     CCMenuItemSpriteExtra* m_retryBtn;
     CCMenuItemSpriteExtra* m_restartBtn;
     CCMenuItemSpriteExtra* m_hideBtn;
@@ -38,9 +38,9 @@ public:
     CCNode* m_downloadStencil;
     CCNode* m_extractStencil;
     CCNode* m_checksumStencil;
-    CCLabelBMFont* m_downloadLabel;
-    CCLabelBMFont* m_extractLabel;
-    CCLabelBMFont* m_checksumLabel;
+    geode::Label* m_downloadLabel;
+    geode::Label* m_extractLabel;
+    geode::Label* m_checksumLabel;
     CCMenuItemSpriteExtra* m_downloadBtn;
     CCMenuItemSpriteExtra* m_extractBtn;
 
